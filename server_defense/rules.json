@@ -1,0 +1,12 @@
+{
+  "_comment": "Tespit kuralı kayıt defteri (güvenli sunucu / app.py). Open/Closed ilkesi: yeni bir sinyal eklemek için (1) app.py'de DetectionRule alt sınıfı yaz, (2) sınıfa RULE_ID ver, (3) buraya bir girdi ekle. Mevcut kod değişmez. NOT: Her kuralın tespit mantığı ve puanı app.py'deki sınıfındadır; buradaki 'points' alanı belgeleme amaçlıdır. 'composite' = kural birden çok alt sinyalden kendi skorunu toplar. app.py bu dosyadan yalnızca 'threshold' ve etkin kural listesini (sıra dahil) okur; dosya yoksa/bozuksa tüm kurallara ve varsayılan eşiğe güvenli şekilde döner.",
+  "threshold": 3,
+  "enabled_rules": [
+    { "id": "webdriver",            "points": 3,          "mitre": "T1497.001", "signal": "navigator.webdriver", "desc": "Otomasyon bayrağı (Selenium/Puppeteer)" },
+    { "id": "ua_bot",               "points": 3,          "mitre": "DET0898",   "signal": "User-Agent",          "desc": "Bot/crawler/headless imzası" },
+    { "id": "webgl_render",         "points": 2,          "mitre": "T1497.001", "signal": "WebGL renderer",      "desc": "Yazılımsal/VM render (SwiftShader, llvmpipe, Mesa...)" },
+    { "id": "permission_mismatch",  "points": 2,          "mitre": "T1497.001", "signal": "Permissions API",     "desc": "Notification izni ile query durumu tutarsızlığı" },
+    { "id": "chrome_object",        "points": 1,          "mitre": "T1036.012", "signal": "window.chrome",       "desc": "UA Chrome diyor ama window.chrome yok (maskeleme tutarsızlığı)" },
+    { "id": "environment_anomaly",  "points": "composite","mitre": "T1497.001", "signal": "plugins/languages/hardwareConcurrency/screen", "desc": "Eklenti yok, dil boş, <=1 çekirdek, 0px ekran gibi ortam anomalileri" }
+  ]
+}
